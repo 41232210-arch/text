@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Menu｜PET CAFE</title>
+
+<style>
+header{
+  background:var(--main);
+  position:sticky;
+  top:0;
+  z-index:99;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+}
+
+.menu li{position:relative;}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 15px;
+}
+
+.menu a:hover{
+  background:var(--light);
+  border-radius:6px;
+}
+
+/* 下拉選單 */
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  background:var(--card);
+  top:40px;
+  min-width:150px;
+}
+
+.dropdown-menu a{color:var(--text);}
+.dropdown:hover .dropdown-menu{display:block;}
+
+/* ===== Hover 顯示資訊 ===== */
+    .menu-card{
+  position:relative;
+  overflow:hidden;
+}
+
+
+/* 資訊預設隱藏 */
+.menu-info{
+  margin-top:10px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.3s;
+}
+
+/* 滑鼠靠近才顯示 */
+.menu-card:hover .menu-info{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* 資訊文字樣式 */
+.menu-info .price{
+  font-size:18px;
+  font-weight:bold;
+  color:var(--main);
+  margin-bottom:4px;
+}
+
+.menu-info .meta{
+  font-size:13px;
+  opacity:.75;
+}
+
+/* 手機版：直接顯示（因為沒有 hover） */
+@media (max-width:768px){
+  .menu-info{
+    opacity:1;
+    transform:none;
+  }
+}
+
+:root{
+  --main:#3A2A1F;
+  --light:#5C4033;
+  --bg:#F3EFEA;
+  --section:#E1D6CC;
+  --card:#FFFFFF;
+  --text:#2B1D14;
+  --footer:#1C120C;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Arial","Microsoft JhengHei",sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== 導覽列 ===== */
+header{
+  background:var(--main);
+  position:sticky;
+  top:0;
+  z-index:99;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 16px;
+}
+
+.menu a:hover{
+  background:var(--light);
+  border-radius:4px;
+}
+
+/* ===== Hero ===== */
+.page-hero{
+  background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("./Image/2.jpg") center/cover;
+  color:#fff;
+  text-align:center;
+  padding:130px 20px;
+}
+
+.page-hero h1{
+  font-size:46px;
+  letter-spacing:2px;
+}
+
+/* ===== Tabs ===== */
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin:70px 0 50px;
+  flex-wrap:wrap;
+}
+
+.tab-btn{
+  border:2px solid var(--main);
+  background:transparent;
+  padding:10px 26px;
+  font-size:16px;
+  cursor:pointer;
+  letter-spacing:1px;
+}
+
+.tab-btn.active,
+.tab-btn:hover{
+  background:var(--main);
+  color:#fff;
+}
+
+/* ===== Menu Content ===== */
+.menu-section{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px 80px;
+  display:none;
+}
+
+.menu-section.active{
+  display:block;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.menu-card{
+  background:var(--card);
+  border:1px solid #ddd;
+  padding:28px;
+  transition:.3s;
+}
+
+.menu-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px rgba(0,0,0,.15);
+}
+
+.menu-card h3{
+  margin-bottom:6px;
+  letter-spacing:.5px;
+}
+
+.menu-card p{
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:14px;
+}
+
+.price{
+  font-weight:bold;
+  color:var(--main);
+  font-size:18px;
+}
+
+/* ===== Footer ===== */
+.footer{
+  background:var(--footer);
+  color:#fff;
+  text-align:center;
+  padding:35px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<body>
+
+<header>
+<nav class="navbar">
+  <div class="logo">🐾 毛孩咖啡廳</div>
+  <ul class="menu">
+    <li><a href="./about.html">關於我們</a></li>
+    <li><a href="./menu.html">菜單</a></li>
+    <li><a href="./booking.html">預約</a></li>
+    <li><a href="./hours.html">營業時間</a></li>
+</nav>
+</header>
+
+<section class="page-hero">
+  <h1>MENU</h1>
+</section>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('coffee')">COFFEE</button>
+  <button class="tab-btn" onclick="openTab('drinks')">DRINKS</button>
+  <button class="tab-btn" onclick="openTab('desserts')">DESSERTS</button>
+  <button class="tab-btn" onclick="openTab('pets')">FOR PETS</button>
+</div>
+
+<!-- COFFEE -->
+<section id="coffee" class="menu-section active">
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>Americano</h3>
+      <p>Bold & clean</p>
+      <div class="price">$120</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>Café Latte</h3>
+      <p>Espresso with milk</p>
+      <div class="price">$150</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>Caramel Macchiato</h3>
+      <p>Sweet finish</p>
+      <div class="price">$160</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section id="drinks" class="menu-section">
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>Iced Lemon Tea</h3>
+      <p>Fresh & refreshing</p>
+      <div class="price">$140</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>Chocolate Milk</h3>
+      <p>American classic</p>
+      <div class="price">$150</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>Root Beer</h3>
+      <p>Iconic soda</p>
+      <div class="price">$130</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESSERTS -->
+<section id="desserts" class="menu-section">
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>Brownie</h3>
+      <p>Rich chocolate</p>
+      <div class="price">$160</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>New York Cheesecake</h3>
+      <p>Dense & creamy</p>
+      <div class="price">$180</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>Chocolate Chip Cookie</h3>
+      <p>Soft & chewy</p>
+      <div class="price">$120</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+  </div>
+</section>
+
+<!-- PETS -->
+<section id="pets" class="menu-section">
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>Chicken Jerky</h3>
+      <p>No seasoning</p>
+      <div class="price">$120</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+    <div class="menu-card">
+      <h3>Pumpkin Biscuit</h3>
+      <p>Pet friendly</p>
+      <div class="price">$100</div>
+      <div class="meta">Hot / Iced · Sugar Optional</div>
+    </div>
+  </div>
+  <div class="menu-card">
+  <h3>Beef Cube Treat</h3>
+  <p>High protein, no seasoning</p>
+  <div class="price">$130</div>
+  <div class="meta">Hot / Iced · Sugar Optional</div>
+</div>
+
+<div class="menu-card">
+  <h3>Sweet Potato Chew</h3>
+  <p>Natural fiber snack</p>
+  <div class="price">$110</div>
+  <div class="meta">Hot / Iced · Sugar Optional</div>
+</div>
+
+<div class="menu-card">
+  <h3>Pet Yogurt Cup</h3>
+  <p>Lactose-free</p>
+  <div class="price">$100</div>
+  <div class="meta">Hot / Iced · Sugar Optional</div>
+</div>
+
+</section>
+
+<footer class="footer">
+  <p>© 2025 PET CAFE</p>
+</footer>
+
+<script>
+function openTab(tabId){
+  document.querySelectorAll('.menu-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

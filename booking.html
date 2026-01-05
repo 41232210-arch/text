@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>預約｜毛孩咖啡廳</title>
+
+<style>
+header{
+  background:var(--main);
+  position:sticky;
+  top:0;
+  z-index:99;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+}
+
+.menu li{position:relative;}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 15px;
+}
+
+.menu a:hover{
+  background:var(--light);
+  border-radius:6px;
+}
+
+/* 下拉選單 */
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  background:var(--card);
+  top:40px;
+  min-width:150px;
+}
+
+.dropdown-menu a{color:var(--text);}
+.dropdown:hover .dropdown-menu{display:block;}
+
+:root{
+  --main:#3A2A1F;
+  --light:#5C4033;
+  --bg:#F3EFEA;
+  --card:#FFFFFF;
+  --text:#2B1D14;
+  --footer:#1C120C;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Arial","Microsoft JhengHei",sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+header{
+  background:var(--main);
+  position:sticky;
+  top:0;
+  z-index:99;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 16px;
+}
+
+.menu a:hover{
+  background:var(--light);
+  border-radius:4px;
+}
+
+.page-hero{
+  background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("./Image/booking-hero.jpg") center/cover;
+  color:#fff;
+  text-align:center;
+  padding:120px 20px;
+}
+
+.page-hero h1{
+  font-size:46px;
+  letter-spacing:2px;
+}
+
+.booking-section{
+  max-width:700px;
+  margin:60px auto 80px;
+  background:var(--card);
+  padding:40px 30px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+.booking-section h2{
+  text-align:center;
+  font-size:32px;
+  color:var(--main);
+  margin-bottom:35px;
+}
+
+.booking-section form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.booking-section label{
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.booking-section input,
+.booking-section select,
+.booking-section textarea{
+  padding:12px 15px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+.booking-section textarea{
+  resize:none;
+  min-height:100px;
+}
+
+.booking-section button{
+  background:var(--main);
+  color:#fff;
+  padding:14px 0;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.booking-section button:hover{
+  background:var(--light);
+}
+
+.remaining{
+  font-size:14px;
+  color:var(--main);
+  margin-top:4px;
+}
+
+.footer{
+  background:var(--footer);
+  color:#fff;
+  text-align:center;
+  padding:35px 20px;
+  margin-top:80px;
+}
+
+@media(max-width:768px){
+  .booking-section{
+    padding:30px 20px;
+    margin:40px 10px 60px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+  <div class="logo">🐾 毛孩咖啡廳</div>
+  <ul class="menu">
+    <li><a href="./about.html">關於我們</a></li>
+    <li><a href="./menu.html">菜單</a></li>
+    <li><a href="./booking.html">預約</a></li>
+    <li><a href="./hours.html">營業時間</a></li>
+    <li><a href="SHOP.html">商城</a></li>
+  </ul>
+</nav>
+</header>
+
+<section class="page-hero">
+  <h1>預約訂位</h1>
+  <p>與毛孩共享溫暖時光</p>
+</section>
+
+<section class="booking-section">
+  <h2>線上預約</h2>
+  <form id="bookingForm">
+    <div>
+      <label for="name">姓名</label>
+      <input type="text" id="name" name="name" placeholder="請輸入姓名" required>
+    </div>
+    <div>
+      <label for="phone">電話</label>
+      <input type="tel" id="phone" name="phone" placeholder="請輸入聯絡電話" required>
+    </div>
+    <div>
+      <label for="date">預約日期</label>
+      <input type="date" id="date" name="date" required>
+    </div>
+    <div>
+      <label for="time">時段</label>
+      <select id="time" name="time" required>
+        <option value="">請選擇時段</option>
+        <option>10:00 - 12:00</option>
+        <option>12:00 - 14:00</option>
+        <option>14:00 - 16:00</option>
+        <option>16:00 - 18:00</option>
+        <option>18:00 - 20:00</option>
+      </select>
+      <div class="remaining" id="remainingSeats"></div>
+    </div>
+    <div>
+      <label for="people">人數</label>
+      <input type="number" id="people" name="people" min="1" max="10" required>
+    </div>
+    <div>
+      <label for="notes">備註</label>
+      <textarea id="notes" name="notes" placeholder="可填寫毛孩數量或其他需求"></textarea>
+    </div>
+    <button type="submit">送出預約</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <p>© 2025 PET CAFE</p>
+</footer>
+
+<script>
+// 假設每個時段最大座位數 10，模擬已被預約數
+const maxSeats = 10;
+const bookedSeats = {
+  "10:00 - 12:00": 3,
+  "12:00 - 14:00": 6,
+  "14:00 - 16:00": 4,
+  "16:00 - 18:00": 8,
+  "18:00 - 20:00": 2
+};
+
+const timeSelect = document.getElementById('time');
+const remainingDiv = document.getElementById('remainingSeats');
+const peopleInput = document.getElementById('people');
+
+timeSelect.addEventListener('change', updateRemaining);
+
+function updateRemaining(){
+  const selected = timeSelect.value;
+  if(selected){
+    const remaining = maxSeats - (bookedSeats[selected] || 0);
+    remainingDiv.textContent = `剩餘座位：${remaining} 人`;
+    // 檢查人數是否超過
+    if(parseInt(peopleInput.value || 0) > remaining){
+      peopleInput.value = remaining;
+    }
+    peopleInput.max = remaining;
+  } else {
+    remainingDiv.textContent = '';
+    peopleInput.max = maxSeats;
+  }
+}
+
+// 表單提交檢查
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const selected = timeSelect.value;
+  const remaining = maxSeats - (bookedSeats[selected] || 0);
+  if(parseInt(peopleInput.value) > remaining){
+    alert(`該時段剩餘座位不足，請調整人數或選擇其他時段`);
+    return;
+  }
+  alert('您的預約已送出，我們將盡快聯絡您確認。');
+  this.reset();
+  remainingDiv.textContent = '';
+  peopleInput.max = maxSeats;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>商城｜毛孩咖啡廳</title>
+
+<style>
+/* ===== 直接沿用原本風格（不改設計） ===== */
+body{
+  margin:0;
+  font-family:"Microsoft JhengHei",sans-serif;
+  background:#F6F1EB;
+  color:#3E2C23;
+}
+
+header{
+  background:#6F4E37;
+  padding:15px 30px;
+}
+
+header a{
+  color:#fff;
+  text-decoration:none;
+  font-size:20px;
+}
+
+.section{
+  padding:60px 20px;
+  text-align:center;
+}
+
+.gray{background:#E8DED4;}
+
+.card-group{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.product{
+  background:#FFFDFB;
+  padding:20px;
+  width:220px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.img-box{
+  background:#D6C7BA;
+  height:150px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+button{
+  margin-top:6px;
+  padding:6px 12px;
+  background:#6F4E37;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+.img-box img
+{
+  width:85%;
+  height:100%;
+}
+.img-box
+{
+  overflow:hidden; /* 防止圖片超出圓角 */
+}
+.img-box
+{
+  height:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">← 返回首頁</a>
+</header>
+
+<!-- ===== 商城主體（完全保留你的設計） ===== -->
+<section class="section gray">
+<h2>🛍 商城商品</h2>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:center;">
+
+<div style="flex:3;min-width:300px;">
+
+<h3>🧼 清潔用品</h3>
+<div class="card-group">
+  <div class="product"><div class="img-box"><img src="./Image/1752222113_fb2de9e4594b6aa2b94c.avif" alt="圖片說明">
+</div>寵物除臭噴霧<br>NT$320｜庫存20<br>
+    <input type="number" value="1" id="q1">
+    <button onclick="add('寵物除臭噴霧',320,'q1')">加入</button>
+  </div>
+  <div class="product"><div class="img-box"><img src="./Image/1729751664_6690b0d365b9beb5e673.avif" alt="圖片說明"></div>天然洗毛精<br>NT$480｜庫存15<br>
+    <input type="number" value="1" id="q2">
+    <button onclick="add('天然洗毛精',480,'q2')">加入</button>
+  </div>
+</div>
+
+<h3>🍪 零食</h3>
+<div class="card-group">
+  <div class="product"><div class="img-box"><img src="./Image/P0061612053730_3_113027363.jpeg" alt="圖片說明"></div>雞肉條<br>NT$150｜庫存25<br>
+    <input type="number" value="1" id="q5">
+    <button onclick="add('雞肉條',150,'q5')">加入</button>
+  </div>
+  <div class="product"><div class="img-box"><img src="./Image/螢幕擷取畫面 2025-12-29 114115.png" alt="圖片說明"></div>鮭魚小餅<br>NT$200｜庫存20<br>
+    <input type="number" value="1" id="q6">
+    <button onclick="add('鮭魚小餅',200,'q6')">加入</button>
+  </div>
+</div>
+
+<h3>🧸 玩具</h3>
+<div class="card-group">
+  <div class="product"><div class="img-box"><img src="./Image/000001_1729338975.webp" alt="圖片說明"></div>發聲玩具<br>NT$250｜庫存12<br>
+    <input type="number" value="1" id="q9">
+    <button onclick="add('發聲玩具',250,'q9')">加入</button>
+  </div>
+  <div class="product"><div class="img-box"><img src="./Image/images.jpg" alt="圖片說明"></div>拉扯繩<br>NT$180｜庫存15<br>
+    <input type="number" value="1" id="q10">
+    <button onclick="add('拉扯繩',180,'q10')">加入</button>
+  </div>
+</div>
+
+</div>
+
+<div style="flex:1;min-width:260px;">
+  <h3>🛒 我的購物車</h3>
+  <ul id="cart"></ul>
+  <p id="total">總金額：NT$0</p>
+
+  <button onclick="checkout()" style="margin-top:10px;width:100%;">
+    結帳購買
+  </button>
+</div>
+
+
+</div>
+</section>
+
+<script>
+let total=0;
+
+function add(name,price,q){
+  let qty=document.getElementById(q).value;
+  let li=document.createElement("li");
+  li.textContent=`${name} × ${qty} = NT$${price*qty}`;
+  cart.appendChild(li);
+  total+=price*qty;
+  document.getElementById("total").textContent=`總金額：NT$${total}`;
+}
+
+function checkout(){
+  if(total===0){
+    alert("購物車是空的喔！");
+    return;
+  }
+  alert("購買成功！\n總金額：NT$"+total);
+  cart.innerHTML="";
+  total=0;
+  document.getElementById("total").textContent="總金額：NT$0";
+}
+</script>
+
+
+</body>
+</html>

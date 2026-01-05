@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>毛孩咖啡廳 Pet Café</title>
+
+<style>
+:root{
+  --main:#6F4E37;
+  --light:#8B5E3C;
+  --bg:#F6F1EB;
+  --section:#E8DED4;
+  --card:#FFFDFB;
+  --text:#3E2C23;
+  --footer:#2B1D14;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Microsoft JhengHei",sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* ===== 導覽列 ===== */
+header{
+  background:var(--main);
+  position:sticky;
+  top:0;
+  z-index:99;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+}
+
+.menu li{position:relative;}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 15px;
+}
+
+.menu a:hover{
+  background:var(--light);
+  border-radius:6px;
+}
+
+/* 下拉選單 */
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  background:var(--card);
+  top:40px;
+  min-width:150px;
+}
+
+.dropdown-menu a{color:var(--text);}
+.dropdown:hover .dropdown-menu{display:block;}
+
+/* ===== 幻燈片 ===== */
+.slider {
+  width: 100%;
+  aspect-ratio: 16/9;  /* 根據圖片比例調整 */
+  overflow: hidden;
+  background: #D6C7BA;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  transition: 0.6s;
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+
+/* 幻燈片文字疊加（偏下） */
+/* ❌ 不再當整片遮罩 */
+.slide-overlay{
+  position:absolute;
+  left:50%;
+  top:70%;        /* 往下 70% 的位置 */
+  transform:translateX(-50%);
+  text-align:center;
+}
+
+
+.slide-overlay h1{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.slide-overlay a{
+  background:var(--main);
+  color:#fff;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:18px;
+}
+
+
+/* 幻燈片按鈕 */
+.slider-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.4);
+  color:#fff;
+  border:none;
+  font-size:28px;
+  padding:6px 14px;
+  cursor:pointer;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+/* ===== 首頁文字 ===== */
+.hero-text{
+  background:var(--section);
+  text-align:center;
+  padding:70px 20px;
+}
+
+.hero-text h1{
+  color:var(--main);
+  font-size:38px;
+}
+
+.hero-text p{
+  margin-top:12px;
+  font-size:18px;
+}
+
+.hero-text a{
+  display:inline-block;
+  margin-top:22px;
+  background:var(--main);
+  color:#fff;
+  padding:12px 34px;
+  border-radius:30px;
+  text-decoration:none;
+}
+
+/* ===== Footer ===== */
+.footer{
+  background:var(--footer);
+  color:#fff;
+  text-align:center;
+  padding:35px 20px;
+}
+
+/* ===== 手機版 ===== */
+@media (max-width:768px){
+  .slider{height:280px;}
+  .slide-overlay{
+    padding-bottom:40px;
+  }
+  .slide-overlay h1{
+    font-size:26px;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+<nav class="navbar">
+  <div class="logo">🐾 毛孩咖啡廳</div>
+  <ul class="menu">
+    <li><a href="./about.html">關於我們</a></li>
+    <li><a href="./menu.html">菜單</a></li>
+    <li><a href="./booking.html">預約</a></li>
+    <li><a href="./hours.html">營業時間</a></li>
+    <li><a href="./SHOP.html">商城</a></li>
+  </ul>
+</nav>
+</header>
+
+<!-- 幻燈片 -->
+<div class="slider">
+  <div class="slides" id="slides">
+
+    <div class="slide">
+      <img src="./Image/PS-BUBU-金屋藏車食堂-1-1024x767.jpg" alt="毛孩咖啡廳">
+    </div>
+
+    <div class="slide"><img src="./Image/2.jpg" alt=""></div>
+    <div class="slide"><img src="./Image/3.jpg" alt=""></div>
+    <div class="slide"><img src="./Image/4.webp" alt=""></div>
+    <div class="slide"><img src="./Image/捲尾巴6.jpg" alt=""></div>
+
+  </div>
+
+  <button class="slider-btn prev" onclick="move(-1)">‹</button>
+  <button class="slider-btn next" onclick="move(1)">›</button>
+</div>
+
+<div class="hero-text">
+  <h1>與毛孩共享溫暖時光</h1>
+  <p>咖啡 × 陪伴 × 放慢生活</p>
+  <a href="./SHOP.html">選購毛孩商品</a>
+</div>
+
+<footer class="footer">
+  <iframe src="https://www.google.com/maps?q=台北101&output=embed"
+    width="100%" height="250"></iframe>
+  <p>📍 台北市幸福路 123 號</p>
+  <p>© 2025 毛孩咖啡廳 All Rights Reserved.</p>
+</footer>
+
+<script>
+let index=0;
+function move(n){
+  index=(index+n+5)%5;
+  slides.style.transform=`translateX(-${index*100}%)`;
+}
+setInterval(()=>move(1),4000);
+</script>
+
+</body>
+</html>
